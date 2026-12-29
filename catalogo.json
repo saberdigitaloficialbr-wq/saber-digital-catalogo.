@@ -22,7 +22,7 @@
       "author": "Saber Digital",
       "category": "Empreendedorismo",
       "price_cents": 2490,
-      "active": false,
+      "active": true,
       "chapters": 14,
       "slug": "primeiro-negocio-digital",
       "cover": "livros/primeiro-negocio-digital/capa.jpg",
@@ -114,4 +114,4 @@
       "description": "Métodos para aprender mais e lembrar por mais tempo: como a aprendizagem funciona, organização do tempo, estudo ativo, revisão espaçada, anotações, foco, leitura, preparação para provas e bem-estar. Com exercícios e plano de 14 dias."
     }
   ]
-}
+}\n
