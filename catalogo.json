@@ -1,13 +1,12 @@
 {
-  "version": 1,
-  "updated_at": "2026-12-27",
+  "version": 2,
+  "updated_at": "2026-12-30",
   "books": [
     {
       "id": 1,
       "title": "Primeiros Passos com IA",
       "author": "Saber Digital",
       "category": "Inteligência artificial",
-      "price_cents": 1990,
       "active": true,
       "chapters": 6,
       "pages": 17,
@@ -21,7 +20,6 @@
       "title": "Primeiro Negócio Digital",
       "author": "Saber Digital",
       "category": "Empreendedorismo",
-      "price_cents": 2490,
       "active": true,
       "chapters": 14,
       "slug": "primeiro-negocio-digital",
@@ -33,7 +31,6 @@
       "title": "Organização Financeira Pessoal",
       "author": "Saber Digital",
       "category": "Finanças e organização",
-      "price_cents": 1990,
       "active": true,
       "chapters": 6,
       "pages": 16,
@@ -47,7 +44,6 @@
       "title": "Produtividade e Organização",
       "author": "Saber Digital",
       "category": "Produtividade",
-      "price_cents": 1990,
       "active": true,
       "chapters": 6,
       "pages": 14,
@@ -61,7 +57,6 @@
       "title": "Segurança Digital para Iniciantes",
       "author": "Saber Digital",
       "category": "Segurança digital",
-      "price_cents": 0,
       "active": true,
       "chapters": 5,
       "pages": 12,
@@ -76,7 +71,6 @@
       "title": "Prompts que Funcionam",
       "author": "Saber Digital",
       "category": "Inteligência artificial",
-      "price_cents": 599,
       "active": true,
       "chapters": 10,
       "pages": 42,
@@ -90,7 +84,6 @@
       "title": "Vendas pelo WhatsApp",
       "author": "Saber Digital",
       "category": "Negócios",
-      "price_cents": 299,
       "active": true,
       "chapters": 10,
       "pages": 36,
@@ -104,7 +97,6 @@
       "title": "Estudar com Eficiência",
       "author": "Saber Digital",
       "category": "Educação",
-      "price_cents": 299,
       "active": true,
       "chapters": 10,
       "pages": 35,
@@ -114,4 +106,4 @@
       "description": "Métodos para aprender mais e lembrar por mais tempo: como a aprendizagem funciona, organização do tempo, estudo ativo, revisão espaçada, anotações, foco, leitura, preparação para provas e bem-estar. Com exercícios e plano de 14 dias."
     }
   ]
-}\n
+}
