@@ -33,17 +33,13 @@ async function passwordHash(password,salt) {
   const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(salt),iterations:PBKDF2_ITERATIONS,hash:"SHA-256"},key,256);
   return hex(bits);
 }
-function cookieValue(request,name) {
-  const raw=request.headers.get("Cookie")||"";
-  const part=raw.split(";").map(x=>x.trim()).find(x=>x.startsWith(name+"="));
-  return part?decodeURIComponent(part.slice(name.length+1)):"";
-}
-function sessionCookie(token,maxAge=SESSION_DAYS*86400) {
-  return `${COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+function bearerToken(request) {
+  const value=request.headers.get("Authorization")||"";
+  return value.startsWith("Bearer ")?value.slice(7).trim():"";
 }
 async function body(request) { try { return await request.json(); } catch { return null; } }
 async function userFrom(request,env) {
-  const token=cookieValue(request,COOKIE);
+  const token=bearerToken(request);
   if(!token) return null;
   const tokenHash=await digest(token);
   const row=await env.DB.prepare(`SELECT u.id,u.name,u.email,u.role,u.status,s.id AS session_id
@@ -81,7 +77,7 @@ export default {
     await env.DB.prepare("INSERT INTO users(id,name,email,password_hash,password_salt) VALUES(?,?,?,?,?)").bind(id,name,email,hash,salt).run();
     const token=randomHex(32),sessionId=uid(),expires=new Date(Date.now()+SESSION_DAYS*86400000).toISOString();
     await env.DB.prepare("INSERT INTO sessions(id,user_id,token_hash,expires_at) VALUES(?,?,?,?)").bind(sessionId,id,await digest(token),expires).run();
-    return response({ok:true,user:{id,name,email},subscription:{active:false,plan:"free",price_cents:1490}},201,origin,{"Set-Cookie":sessionCookie(token)});
+    return response({ok:true,token,user:{id,name,email},subscription:{active:false,plan:"free",price_cents:1490}},201,origin);
    }
 
    if(path==="/api/auth/login" && request.method==="POST") {
@@ -92,13 +88,13 @@ export default {
     const token=randomHex(32),sessionId=uid(),expires=new Date(Date.now()+SESSION_DAYS*86400000).toISOString();
     await env.DB.prepare("INSERT INTO sessions(id,user_id,token_hash,expires_at) VALUES(?,?,?,?)").bind(sessionId,user.id,await digest(token),expires).run();
     await env.DB.prepare("UPDATE users SET last_login_at=?,updated_at=? WHERE id=?").bind(now(),now(),user.id).run();
-    return response({ok:true,user:{id:user.id,name:user.name,email:user.email},subscription:await premium(env,user.id)},200,origin,{"Set-Cookie":sessionCookie(token)});
+    return response({ok:true,token,user:{id:user.id,name:user.name,email:user.email},subscription:await premium(env,user.id)},200,origin);
    }
 
    if(path==="/api/auth/logout" && request.method==="POST") {
-    const token=cookieValue(request,COOKIE);
+    const token=bearerToken(request);
     if(token) await env.DB.prepare("DELETE FROM sessions WHERE token_hash=?").bind(await digest(token)).run();
-    return response({ok:true},200,origin,{"Set-Cookie":sessionCookie("",0)});
+    return response({ok:true},200,origin);
    }
 
    const user=await userFrom(request,env);
